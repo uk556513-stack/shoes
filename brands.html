@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SoleStyle - Shoe Brands</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            👟 SoleStyle
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="products.html">
+                        Products
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="brands.html">
+                        Brands
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+            <form class="d-flex ms-lg-3 mt-3 mt-lg-0"
+                  onsubmit="searchBrand(event)">
+
+                <input type="search"
+                       id="brandSearch"
+                       class="form-control me-2"
+                       placeholder="Search brand">
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+                    Search
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<section class="page-banner">
+
+    <div class="container">
+
+        <span>OUR BRANDS</span>
+
+        <h1>
+            Explore Shoe Brands
+        </h1>
+
+        <p>
+            Discover popular footwear brands and
+            explore their collections.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>POPULAR BRANDS</span>
+
+            <h2>
+                Choose Your Brand
+            </h2>
+
+            <p>
+                Click a brand to view its collection details.
+            </p>
+
+        </div>
+
+        <div class="row g-4"
+             id="brandGrid">
+
+            <div class="col-lg-3 col-md-6 brand-item"
+                 data-brand="Nike">
+
+                <div class="brand-card">
+
+                    <div class="brand-logo">
+                        NIKE
+                    </div>
+
+                    <h3>
+                        Nike
+                    </h3>
+
+                    <p>
+                        Sports, running and lifestyle footwear.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="showBrand('Nike')">
+
+                        View Nike
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 brand-item"
+                 data-brand="Adidas">
+
+                <div class="brand-card">
+
+                    <div class="brand-logo">
+                        ADIDAS
+                    </div>
+
+                    <h3>
+                        Adidas
+                    </h3>
+
+                    <p>
+                        Performance footwear and modern sneakers.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="showBrand('Adidas')">
+
+                        View Adidas
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 brand-item"
+                 data-brand="Puma">
+
+                <div class="brand-card">
+
+                    <div class="brand-logo">
+                        PUMA
+                    </div>
+
+                    <h3>
+                        Puma
+                    </h3>
+
+                    <p>
+                        Sport-inspired footwear with bold designs.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="showBrand('Puma')">
+
+                        View Puma
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 brand-item"
+                 data-brand="New Balance">
+
+                <div class="brand-card">
+
+                    <div class="brand-logo">
+                        NB
+                    </div>
+
+                    <h3>
+                        New Balance
+                    </h3>
+
+                    <p>
+                        Comfortable running and lifestyle shoes.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="showBrand('New Balance')">
+
+                        View New Balance
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 brand-item"
+                 data-brand="Reebok">
+
+                <div class="brand-card">
+
+                    <div class="brand-logo">
+                        RBK
+                    </div>
+
+                    <h3>
+                        Reebok
+                    </h3>
+
+                    <p>
+                        Training, fitness and lifestyle footwear.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="showBrand('Reebok')">
+
+                        View Reebok
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 brand-item"
+                 data-brand="Converse">
+
+                <div class="brand-card">
+
+                    <div class="brand-logo">
+                        CONVERSE
+                    </div>
+
+                    <h3>
+                        Converse
+                    </h3>
+
+                    <p>
+                        Iconic casual sneakers and street style.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="showBrand('Converse')">
+
+                        View Converse
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 brand-item"
+                 data-brand="Skechers">
+
+                <div class="brand-card">
+
+                    <div class="brand-logo">
+                        SKX
+                    </div>
+
+                    <h3>
+                        Skechers
+                    </h3>
+
+                    <p>
+                        Comfort-focused walking and lifestyle shoes.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="showBrand('Skechers')">
+
+                        View Skechers
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 brand-item"
+                 data-brand="ASICS">
+
+                <div class="brand-card">
+
+                    <div class="brand-logo">
+                        ASICS
+                    </div>
+
+                    <h3>
+                        ASICS
+                    </h3>
+
+                    <p>
+                        Running and performance footwear.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="showBrand('ASICS')">
+
+                        View ASICS
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="brandNotFound"
+             class="text-center py-5 d-none">
+
+            <h3>
+                Brand not found
+            </h3>
+
+            <p>
+                Try searching for another brand.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5 brand-detail-section">
+
+    <div class="container">
+
+        <div class="brand-details"
+             id="brandDetails">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-5">
+
+                    <div class="brand-detail-logo"
+                         id="detailLogo">
+
+                        NIKE
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-7">
+
+                    <span class="text-warning fw-bold">
+                        FEATURED BRAND
+                    </span>
+
+                    <h2 class="mt-2"
+                        id="detailTitle">
+
+                        Nike
+
+                    </h2>
+
+                    <p id="detailDescription">
+
+                        Nike offers innovative sports,
+                        running and lifestyle footwear
+                        designed for athletes and everyday
+                        users.
+
+                    </p>
+
+                    <div class="row g-3 mt-3">
+
+                        <div class="col-md-4">
+
+                            <div class="detail-box">
+
+                                <strong>
+                                    Category
+                                </strong>
+
+                                <p id="detailCategory">
+                                    Sports & Lifestyle
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="detail-box">
+
+                                <strong>
+                                    Collection
+                                </strong>
+
+                                <p id="detailCollection">
+                                    Running Shoes
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="detail-box">
+
+                                <strong>
+                                    Style
+                                </strong>
+
+                                <p id="detailStyle">
+                                    Modern
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex gap-3 flex-wrap mt-4">
+
+                        <a href="products.html"
+                           class="btn btn-warning">
+
+                            Shop Shoes
+
+                        </a>
+
+                        <button class="btn btn-dark"
+                                onclick="contactBrand()">
+
+                            Ask About Brand
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>BRAND COLLECTIONS</span>
+
+            <h2>
+                Popular Choices
+            </h2>
+
+            <p>
+                Explore footwear styles available across
+                different brands.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://wallpaperbat.com/img/118536690-nike-running.jpg"alt="Nike style shoe"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-dark">
+                        NIKE
+                    </span>
+
+                    <h4 class="mt-3">
+                        Air Runner
+                    </h4>
+
+                    <p>
+                        Lightweight running-inspired
+                        footwear.
+                    </p>
+
+                    <div class="product-price">
+                        ₹2,499
+                    </div>
+
+                    <a href="products.html"
+                       class="btn btn-dark w-100">
+
+                        Shop Collection
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://th.bing.com/th/id/R.3277fda162a25d5cdcb8622944009372?rik=lP5EznE7joLjpQ&riu=http%3a%2f%2fhfssport.com%2fcdn%2fshop%2fproducts%2fFZ5345_FTW_photo_standard_white_1024x1024.jpg%3fv%3d1621981567&ehk=kpTTIzONYwWn28SEVXuzgYaE74R%2b1VL%2bd1ou2S7a37I%3d&risl=&pid=ImgRaw&r=0"alt="Adidas style shoe"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-dark">
+                        ADIDAS
+                    </span>
+
+                    <h4 class="mt-3">
+                        Urban Runner
+                    </h4>
+
+                    <p>
+                        Casual sneaker for everyday
+                        city style.
+                    </p>
+
+                    <div class="product-price">
+                        ₹2,899
+                    </div>
+
+                    <a href="products.html"
+                       class="btn btn-dark w-100">
+
+                        Shop Collection
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.nakQ6Mtqy6AMtMW5G9PjbwHaHa?r=0&pid=ImgDet&w=474&h=474&rs=1&o=7&rm=3"alt="Puma style shoe"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-dark">
+                        PUMA
+                    </span>
+
+                    <h4 class="mt-3">
+                        Street Sport
+                    </h4>
+
+                    <p>
+                        Sport-inspired sneaker with
+                        a modern look.
+                    </p>
+
+                    <div class="product-price">
+                        ₹2,699
+                    </div>
+
+                    <a href="products.html"
+                       class="btn btn-dark w-100">
+
+                        Shop Collection
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>BRAND GUIDE</span>
+
+            <h2>
+                Frequently Asked Questions
+            </h2>
+
+        </div>
+
+        <div class="accordion"
+             id="brandAccordion">
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#brandQuestionOne">
+
+                        Which brand is good for running?
+
+                    </button>
+
+                </h2>
+
+                <div id="brandQuestionOne"
+                     class="accordion-collapse collapse show"
+                     data-bs-parent="#brandAccordion">
+
+                    <div class="accordion-body">
+
+                        Nike, Adidas, New Balance and ASICS
+                        offer many running-focused footwear
+                        options.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#brandQuestionTwo">
+
+                        Which brands are good for casual sneakers?
+
+                    </button>
+
+                </h2>
+
+                <div id="brandQuestionTwo"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#brandAccordion">
+
+                    <div class="accordion-body">
+
+                        Converse, Puma, Adidas, Nike and
+                        Skechers have popular casual styles.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#brandQuestionThree">
+
+                        Can I ask about a specific brand?
+
+                    </button>
+
+                </h2>
+
+                <div id="brandQuestionThree"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#brandAccordion">
+
+                    <div class="accordion-body">
+
+                        Yes. Select a brand and use the
+                        Ask About Brand button to contact
+                        SoleStyle through WhatsApp.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div id="brandCarousel"
+             class="carousel slide"
+             data-bs-ride="carousel">
+
+            <div class="carousel-indicators">
+
+                <button type="button"
+                        data-bs-target="#brandCarousel"
+                        data-bs-slide-to="0"
+                        class="active">
+                </button>
+
+                <button type="button"
+                        data-bs-target="#brandCarousel"
+                        data-bs-slide-to="1">
+                </button>
+
+                <button type="button"
+                        data-bs-target="#brandCarousel"
+                        data-bs-slide-to="2">
+                </button>
+
+            </div>
+
+            <div class="carousel-inner rounded-4 overflow-hidden">
+
+                <div class="carousel-item active">
+
+                    <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1200&q=80"
+                         class="d-block w-100"
+                         alt="Shoe collection">
+
+                    <div class="carousel-caption">
+
+                        <h3>
+                            Sports Collection
+                        </h3>
+
+                        <p>
+                            Performance footwear for active lifestyles.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="carousel-item">
+
+                    <img src="https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=1200&q=80"
+                         class="d-block w-100"
+                         alt="Sneaker collection">
+
+                    <div class="carousel-caption">
+
+                        <h3>
+                            Sneaker Collection
+                        </h3>
+
+                        <p>
+                            Modern sneakers for everyday outfits.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="carousel-item">
+
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=80"
+                         class="d-block w-100"
+                         alt="Premium shoes">
+
+                    <div class="carousel-caption">
+
+                        <h3>
+                            Premium Footwear
+                        </h3>
+
+                        <p>
+                            Comfort and quality in every step.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#brandCarousel"
+                    data-bs-slide="prev">
+
+                <span class="carousel-control-prev-icon"></span>
+
+            </button>
+
+            <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#brandCarousel"
+                    data-bs-slide="next">
+
+                <span class="carousel-control-next-icon"></span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <h3>
+                    👟 SoleStyle
+                </h3>
+
+                <p>
+                    Premium sneakers, sports shoes,
+                    running shoes and lifestyle footwear
+                    for every journey.
+                </p>
+
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+
+                <h5>
+                    Shop
+                </h5>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="products.html">
+                    Products
+                </a>
+
+                <a href="brands.html">
+                    Brands
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+
+                <h5>
+                    Brands
+                </h5>
+
+                <a href="brands.html">
+                    Nike
+                </a>
+
+                <a href="brands.html">
+                    Adidas
+                </a>
+
+                <a href="brands.html">
+                    Puma
+                </a>
+
+                <a href="brands.html">
+                    New Balance
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+
+                <h5>
+                    Contact
+                </h5>
+
+                <p>
+                    📞 +91 93425 68375
+                </p>
+
+                <p>
+                    📧 uk556513@gmail.com
+                </p>
+
+                <p>
+                    📍 Puliyampatti, Pochampalli, Krishnagiri
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 SoleStyle. All Rights Reserved.<br>
+                Shoes • Sports • Sneakers • Comfort
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+const brandData = {
+
+    "Nike": {
+        logo: "NIKE",
+        description: "Nike offers innovative sports, running and lifestyle footwear designed for athletes and everyday users.",
+        category: "Sports & Lifestyle",
+        collection: "Running Shoes",
+        style: "Modern"
+    },
+
+    "Adidas": {
+        logo: "ADIDAS",
+        description: "Adidas combines sports performance with modern streetwear designs for training and everyday activities.",
+        category: "Sports & Lifestyle",
+        collection: "Performance Shoes",
+        style: "Sporty"
+    },
+
+    "Puma": {
+        logo: "PUMA",
+        description: "Puma offers sport-inspired footwear with bold designs suitable for training, lifestyle and casual wear.",
+        category: "Sports & Lifestyle",
+        collection: "Sport Sneakers",
+        style: "Bold"
+    },
+
+    "New Balance": {
+        logo: "NB",
+        description: "New Balance focuses on comfort, support and performance across running and lifestyle footwear.",
+        category: "Running & Lifestyle",
+        collection: "Running Shoes",
+        style: "Comfort"
+    },
+
+    "Reebok": {
+        logo: "RBK",
+        description: "Reebok offers fitness, training and lifestyle footwear designed for active everyday use.",
+        category: "Fitness & Lifestyle",
+        collection: "Training Shoes",
+        style: "Classic"
+    },
+
+    "Converse": {
+        logo: "CONVERSE",
+        description: "Converse is known for iconic casual sneakers and timeless streetwear-inspired footwear.",
+        category: "Casual",
+        collection: "Classic Sneakers",
+        style: "Street"
+    },
+
+    "Skechers": {
+        logo: "SKX",
+        description: "Skechers focuses on comfortable walking, casual and lifestyle footwear for everyday activities.",
+        category: "Comfort & Lifestyle",
+        collection: "Walking Shoes",
+        style: "Comfort"
+    },
+
+    "ASICS": {
+        logo: "ASICS",
+        description: "ASICS develops performance-focused footwear with strong emphasis on running comfort and support.",
+        category: "Running & Sports",
+        collection: "Performance Running",
+        style: "Performance"
+    }
+
+};
+
+function showBrand(brandName) {
+
+    const brand = brandData[brandName];
+
+    if (!brand) {
+        return;
+    }
+
+    document.getElementById("detailLogo").textContent =
+        brand.logo;
+
+    document.getElementById("detailTitle").textContent =
+        brandName;
+
+    document.getElementById("detailDescription").textContent =
+        brand.description;
+
+    document.getElementById("detailCategory").textContent =
+        brand.category;
+
+    document.getElementById("detailCollection").textContent =
+        brand.collection;
+
+    document.getElementById("detailStyle").textContent =
+        brand.style;
+
+    document.getElementById("brandDetails")
+        .scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+}
+
+function contactBrand() {
+
+    const brand =
+        document.getElementById("detailTitle").textContent;
+
+    const message =
+        "Hello SoleStyle,%0A%0A" +
+        "I want to know more about " +
+        encodeURIComponent(brand) +
+        " shoes.";
+
+    const whatsappURL =
+        "https://wa.me/919342568375?text=" +
+        message;
+
+    window.open(whatsappURL, "_blank");
+
+}
+
+function searchBrand(event) {
+
+    event.preventDefault();
+
+    const search =
+        document.getElementById("brandSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const brands =
+        document.querySelectorAll(".brand-item");
+
+    const notFound =
+        document.getElementById("brandNotFound");
+
+    let visibleCount = 0;
+
+    brands.forEach(function(item) {
+
+        const brandName =
+            item.getAttribute("data-brand")
+            .toLowerCase();
+
+        if (
+            brandName.includes(search)
+        ) {
+
+            item.classList.remove("d-none");
+
+            visibleCount++;
+
+        } else {
+
+            item.classList.add("d-none");
+
+        }
+
+    });
+
+    if (visibleCount === 0) {
+
+        notFound.classList.remove("d-none");
+
+    } else {
+
+        notFound.classList.add("d-none");
+
+    }
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SoleStyle - Products</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            👟 SoleStyle
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="products.html">
+                        Products
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="brands.html">
+                        Brands
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+            <form class="d-flex ms-lg-3 mt-3 mt-lg-0"
+                  onsubmit="searchProducts(event)">
+
+                <input type="search"
+                       id="searchBox"
+                       class="form-control me-2"
+                       placeholder="Search shoes">
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+                    Search
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<section class="page-banner">
+
+    <div class="container">
+
+        <span>OUR COLLECTION</span>
+
+        <h1>
+            Premium Shoes
+        </h1>
+
+        <p>
+            Explore sneakers, running shoes, sports shoes
+            and everyday footwear.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>SHOP BY CATEGORY</span>
+
+            <h2>
+                Find Your Perfect Pair
+            </h2>
+
+            <p>
+                Choose footwear according to your style
+                and activity.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        🏃
+                    </div>
+
+                    <h4>
+                        Running
+                    </h4>
+
+                    <p>
+                        Lightweight shoes designed
+                        for running.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="filterProducts('Running')">
+
+                        View Shoes
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        ⚽
+                    </div>
+
+                    <h4>
+                        Sports
+                    </h4>
+
+                    <p>
+                        Performance footwear for
+                        sports activities.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="filterProducts('Sports')">
+
+                        View Shoes
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        👟
+                    </div>
+
+                    <h4>
+                        Sneakers
+                    </h4>
+
+                    <p>
+                        Stylish sneakers for everyday
+                        fashion.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="filterProducts('Sneakers')">
+
+                        View Shoes
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        🥾
+                    </div>
+
+                    <h4>
+                        Outdoor
+                    </h4>
+
+                    <p>
+                        Strong footwear for outdoor
+                        adventures.
+                    </p>
+
+                    <button class="btn btn-dark"
+                            onclick="filterProducts('Outdoor')">
+
+                        View Shoes
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="d-flex justify-content-between
+                    align-items-center
+                    flex-wrap
+                    gap-3
+                    mb-4">
+
+            <div>
+
+                <h2 class="fw-bold mb-1">
+                    All Shoes
+                </h2>
+
+                <p class="text-secondary mb-0">
+                    Select your favourite footwear.
+                </p>
+
+            </div>
+
+            <select id="categoryFilter"
+                    class="form-select"
+                    style="max-width:220px;"
+                    onchange="filterProducts(this.value)">
+
+                <option value="All">
+                    All Categories
+                </option>
+
+                <option value="Running">
+                    Running
+                </option>
+
+                <option value="Sports">
+                    Sports
+                </option>
+
+                <option value="Sneakers">
+                    Sneakers
+                </option>
+
+                <option value="Outdoor">
+                    Outdoor
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="row g-4"
+             id="productGrid">
+
+            <div class="col-lg-3 col-md-6 product-item"
+                 data-category="Running"
+                 data-name="Air Runner X">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://tse1.mm.bing.net/th/id/OIP._462iXUoaNfQoDX2Oo9VWAHaHa?r=0&w=1024&h=1024&rs=1&pid=ImgDetMain&o=7&rm=3"alt="Air Runner X" class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-warning text-dark">
+                        RUNNING
+                    </span>
+
+                    <h4 class="mt-3">
+                        Air Runner X
+                    </h4>
+
+                    <p>
+                        Lightweight running shoe with
+                        responsive cushioning.
+                    </p>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>4.8</span>
+                    </div>
+
+                    <div class="product-price">
+                        ₹2,499
+                    </div>
+
+                    <button class="btn btn-dark w-100"
+                            onclick="buyProduct('Air Runner X','₹2,499')">
+
+                        Buy Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-item"
+                 data-category="Sneakers"
+                 data-name="Urban Classic">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://classicbike-shop.com/wp-content/uploads/2020/03/CNS0017BAQ-1024x1024.jpg"alt="Urban Classic"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-dark">
+                        SNEAKERS
+                    </span>
+
+                    <h4 class="mt-3">
+                        Urban Classic
+                    </h4>
+
+                    <p>
+                        Modern everyday sneaker with
+                        a clean design.
+                    </p>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>4.7</span>
+                    </div>
+
+                    <div class="product-price">
+                        ₹2,899
+                    </div>
+
+                    <button class="btn btn-dark w-100"
+                            onclick="buyProduct('Urban Classic','₹2,899')">
+
+                        Buy Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-item"
+                 data-category="Sports"
+                 data-name="Pro Sport 360">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://gronanda.com/cdn/shop/files/tempImageVt9ArQ.remini-enhanced_1024x1024.jpg?v=1712269390"alt="Pro Sport 360"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-success">
+                        SPORTS
+                    </span>
+
+                    <h4 class="mt-3">
+                        Pro Sport 360
+                    </h4>
+
+                    <p>
+                        Supportive sports footwear
+                        for active training.
+                    </p>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>4.6</span>
+                    </div>
+
+                    <div class="product-price">
+                        ₹3,199
+                    </div>
+
+                    <button class="btn btn-dark w-100"
+                            onclick="buyProduct('Pro Sport 360','₹3,199')">
+
+                        Buy Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-item"
+                 data-category="Outdoor"
+                 data-name="Trail Master">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://img.joomcdn.net/435dae7609a1582bf38c198d071a76c666608e45_1024_1024.jpeg"alt="Trail Master"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-primary">
+                        OUTDOOR
+                    </span>
+
+                    <h4 class="mt-3">
+                        Trail Master
+                    </h4>
+
+                    <p>
+                        Durable outdoor shoes with
+                        strong grip and support.
+                    </p>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>4.5</span>
+                    </div>
+
+                    <div class="product-price">
+                        ₹3,499
+                    </div>
+
+                    <button class="btn btn-dark w-100"
+                            onclick="buyProduct('Trail Master','₹3,499')">
+
+                        Buy Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-item"
+                 data-category="Running"
+                 data-name="Speed Runner">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.oX1g9yh6MELelNhn5vjljAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"alt="Speed Runner"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-warning text-dark">
+                        RUNNING
+                    </span>
+
+                    <h4 class="mt-3">
+                        Speed Runner
+                    </h4>
+
+                    <p>
+                        Breathable running shoe for
+                        daily workouts.
+                    </p>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>4.7</span>
+                    </div>
+
+                    <div class="product-price">
+                        ₹2,799
+                    </div>
+
+                    <button class="btn btn-dark w-100"
+                            onclick="buyProduct('Speed Runner','₹2,799')">
+
+                        Buy Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-item"
+                 data-category="Sneakers"
+                 data-name="Street Flex">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.LM8BdQzgk93Nb0QQ4Hc2IQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"alt="Street Flex"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-dark">
+                        SNEAKERS
+                    </span>
+
+                    <h4 class="mt-3">
+                        Street Flex
+                    </h4>
+
+                    <p>
+                        Flexible sneaker for modern
+                        streetwear style.
+                    </p>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>4.6</span>
+                    </div>
+
+                    <div class="product-price">
+                        ₹2,199
+                    </div>
+
+                    <button class="btn btn-dark w-100"
+                            onclick="buyProduct('Street Flex','₹2,199')">
+
+                        Buy Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-item"
+                 data-category="Sports"
+                 data-name="Court Pro">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.VaVTULvhVWkDlnCSCZ-0WgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"alt="Court Pro"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-success">
+                        SPORTS
+                    </span>
+
+                    <h4 class="mt-3">
+                        Court Pro
+                    </h4>
+
+                    <p>
+                        Comfortable sports shoes
+                        for court activities.
+                    </p>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>4.5</span>
+                    </div>
+
+                    <div class="product-price">
+                        ₹2,999
+                    </div>
+
+                    <button class="btn btn-dark w-100"
+                            onclick="buyProduct('Court Pro','₹2,999')">
+
+                        Buy Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6 product-item"
+                 data-category="Outdoor"
+                 data-name="Mountain Trek">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.Ge2CHhXqGpIVETObuovHiwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"alt="Mountain Trek"class="img-fluid rounded-3">
+
+                    </div>
+
+                    <span class="badge bg-primary">
+                        OUTDOOR
+                    </span>
+
+                    <h4 class="mt-3">
+                        Mountain Trek
+                    </h4>
+
+                    <p>
+                        Rugged footwear designed for
+                        outdoor adventures.
+                    </p>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>4.4</span>
+                    </div>
+
+                    <div class="product-price">
+                        ₹3,799
+                    </div>
+
+                    <button class="btn btn-dark w-100"
+                            onclick="buyProduct('Mountain Trek','₹3,799')">
+
+                        Buy Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="noProducts"
+             class="text-center py-5 d-none">
+
+            <h3>
+                No shoes found
+            </h3>
+
+            <p>
+                Try another search or category.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>SIZE GUIDE</span>
+
+            <h2>
+                Shoe Size Guide
+            </h2>
+
+            <p>
+                Use this table as a general size reference.
+            </p>
+
+        </div>
+
+        <div class="table-responsive shadow-sm">
+
+            <table class="table table-bordered table-hover text-center">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>US Size</th>
+                        <th>UK Size</th>
+                        <th>EU Size</th>
+                        <th>Foot Length</th>
+                        <th>Category</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>7</td>
+                        <td>6</td>
+                        <td>40</td>
+                        <td>25.0 cm</td>
+                        <td>Men</td>
+                    </tr>
+
+                    <tr>
+                        <td>8</td>
+                        <td>7</td>
+                        <td>41</td>
+                        <td>26.0 cm</td>
+                        <td>Men</td>
+                    </tr>
+
+                    <tr>
+                        <td>9</td>
+                        <td>8</td>
+                        <td>42</td>
+                        <td>27.0 cm</td>
+                        <td>Men</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>9</td>
+                        <td>43</td>
+                        <td>28.0 cm</td>
+                        <td>Men</td>
+                    </tr>
+
+                    <tr>
+                        <td>11</td>
+                        <td>10</td>
+                        <td>44</td>
+                        <td>29.0 cm</td>
+                        <td>Men</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>SHOPPING INFORMATION</span>
+
+            <h2>
+                Before You Buy
+            </h2>
+
+        </div>
+
+        <div class="accordion"
+             id="productAccordion">
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#productInfoOne">
+
+                        How do I select my shoe size?
+
+                    </button>
+
+                </h2>
+
+                <div id="productInfoOne"
+                     class="accordion-collapse collapse show"
+                     data-bs-parent="#productAccordion">
+
+                    <div class="accordion-body">
+
+                        Measure your foot and compare the
+                        measurement with our size guide.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#productInfoTwo">
+
+                        Are these shoes suitable for daily use?
+
+                    </button>
+
+                </h2>
+
+                <div id="productInfoTwo"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#productAccordion">
+
+                    <div class="accordion-body">
+
+                        Our collection includes dedicated
+                        running, sports, outdoor and casual
+                        shoes. Select according to your activity.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#productInfoThree">
+
+                        How can I order a product?
+
+                    </button>
+
+                </h2>
+
+                <div id="productInfoThree"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#productAccordion">
+
+                    <div class="accordion-body">
+
+                        Click Buy Now on your selected product.
+                        WhatsApp will open with the product
+                        details ready to send.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <h3>
+                    👟 SoleStyle
+                </h3>
+
+                <p>
+                    Premium sneakers, sports shoes,
+                    running shoes and lifestyle footwear
+                    for every journey.
+                </p>
+
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+
+                <h5>
+                    Shop
+                </h5>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="products.html">
+                    Products
+                </a>
+
+                <a href="brands.html">
+                    Brands
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+
+                <h5>
+                    Categories
+                </h5>
+
+                <a href="products.html">
+                    Running Shoes
+                </a>
+
+                <a href="products.html">
+                    Sneakers
+                </a>
+
+                <a href="products.html">
+                    Sports Shoes
+                </a>
+
+                <a href="products.html">
+                    Outdoor Shoes
+                </a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+
+                <h5>
+                    Contact
+                </h5>
+
+                <p>
+                    📞 +91 93425 68375
+                </p>
+
+                <p>
+                    📧 uk556513@gmail.com
+                </p>
+
+                <p>
+                    📍 Puliyampatti, Pochampalli, Krishnagiri
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 SoleStyle. All Rights Reserved.<br>
+                Shoes • Sports • Sneakers • Comfort
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+const whatsappNumber = "91 9342568375";
+
+function buyProduct(productName, productPrice) {
+
+    const message =
+        "Hello SoleStyle,%0A%0A" +
+        "I want to order:%0A" +
+        "Product: " + encodeURIComponent(productName) +
+        "%0APrice: " + encodeURIComponent(productPrice) +
+        "%0A%0APlease share the available sizes.";
+
+    const whatsappURL =
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        message;
+
+    window.open(whatsappURL, "_blank");
+
+}
+
+function filterProducts(category) {
+
+    const products =
+        document.querySelectorAll(".product-item");
+
+    const noProducts =
+        document.getElementById("noProducts");
+
+    const filterSelect =
+        document.getElementById("categoryFilter");
+
+    let visibleCount = 0;
+
+    products.forEach(function(product) {
+
+        const productCategory =
+            product.getAttribute("data-category");
+
+        if (
+            category === "All" ||
+            category === productCategory
+        ) {
+
+            product.classList.remove("d-none");
+
+            visibleCount++;
+
+        } else {
+
+            product.classList.add("d-none");
+
+        }
+
+    });
+
+    if (filterSelect.value !== category) {
+        filterSelect.value = category;
+    }
+
+    if (visibleCount === 0) {
+        noProducts.classList.remove("d-none");
+    } else {
+        noProducts.classList.add("d-none");
+    }
+
+    document.getElementById("productGrid")
+        .scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+}
+
+function searchProducts(event) {
+
+    event.preventDefault();
+
+    const search =
+        document.getElementById("searchBox")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const products =
+        document.querySelectorAll(".product-item");
+
+    const noProducts =
+        document.getElementById("noProducts");
+
+    let visibleCount = 0;
+
+    products.forEach(function(product) {
+
+        const productName =
+            product.getAttribute("data-name")
+            .toLowerCase();
+
+        const productCategory =
+            product.getAttribute("data-category")
+            .toLowerCase();
+
+        if (
+            productName.includes(search) ||
+            productCategory.includes(search)
+        ) {
+
+            product.classList.remove("d-none");
+
+            visibleCount++;
+
+        } else {
+
+            product.classList.add("d-none");
+
+        }
+
+    });
+
+    if (visibleCount === 0) {
+        noProducts.classList.remove("d-none");
+    } else {
+        noProducts.classList.add("d-none");
+    }
+
+    document.getElementById("productGrid")
+        .scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+}
+
+const urlParams =
+    new URLSearchParams(window.location.search);
+
+const searchValue =
+    urlParams.get("search");
+
+if (searchValue) {
+
+    document.getElementById("searchBox").value =
+        searchValue;
+
+    searchProducts(new Event("submit"));
+
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
